@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Game Kuis PPKn</title>
+<style>
+:root{--bg:#f6f4ee;--sf:#fff;--tx:#1d2a26;--mu:#5d6b66;--ac:#1f7a5c;--ok:#d9f2e6;--no:#fbdcdc;--bd:#d8d4c8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14201c;--sf:#1d2d27;--tx:#eef3f0;--mu:#a3b3ac;--ac:#4cc29a;--ok:#1d4a39;--no:#552626;--bd:#34473f;color-scheme:dark}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,sans-serif}
+.w{max-width:1000px;margin:0 auto;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mu);margin-bottom:8px}
+.bar{height:8px;background:var(--bd);border-radius:9px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--ac);transition:width .3s}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.g{grid-template-columns:1fr}}
+.c{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:18px}
+.c h2{margin:0 0 8px;font-size:18px;color:var(--ac)}
+.rd p{margin:0 0 8px}
+.q{font-weight:600;margin-bottom:12px}
+.o{display:block;width:100%;text-align:left;background:var(--bg);color:var(--tx);border:1.5px solid var(--bd);border-radius:10px;padding:11px 13px;margin-bottom:8px;font:inherit;cursor:pointer}
+.o:hover:not(:disabled){border-color:var(--ac)}
+.o.ok{background:var(--ok);border-color:var(--ac)}.o.no{background:var(--no);border-color:#c0392b}
+.fb{min-height:24px;font-size:14px;color:var(--mu);margin:4px 0 8px}
+.n{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:11px 20px;font:inherit;font-weight:600;cursor:pointer}
+.n:disabled{opacity:.35;cursor:default}
+.end{text-align:center;padding:30px 16px}.end b{font-size:44px;color:var(--ac)}
+</style></head><body><div class="w">
+<div class="top"><span id="tp"></span><span id="sc"></span></div>
+<div class="bar"><i id="pb"></i></div>
+<div id="app"></div></div>
+<script>
+const D=[
+{t:"Hukum dan Penegak Hukum",x:["Hukum penting untuk mengatur kehidupan masyarakat agar tertib, adil, dan aman. Tujuan dibuatnya aturan adalah menciptakan ketertiban dan kedisiplinan serta mencegah terjadinya perselisihan.","Norma hukum adalah aturan yang dibuat oleh lembaga yang berwenang. Cirinya: bersifat memaksa, memiliki sanksi yang tegas, mengatur tingkah laku manusia, dan berlaku bagi seluruh masyarakat.","Sumber hukum: undang-undang, kebiasaan, yurisprudensi (keputusan hakim terdahulu yang dijadikan pedoman), traktat (perjanjian antarnegara), dan doktrin (pendapat ahli hukum).","Penegak hukum: polisi menjaga keamanan dan menegakkan hukum; jaksa melakukan penuntutan; hakim mengadili dan memutus perkara di pengadilan; advokat memberi bantuan dan pendampingan hukum; KPK memberantas korupsi."],q:[
+["Tujuan dibuatnya aturan adalah...",["Menciptakan ketertiban dan kedisiplinan","Membatasi kebebasan tanpa alasan","Menambah perselisihan","Menguntungkan satu kelompok"]],
+["Ciri norma hukum adalah...",["Bersifat memaksa dan memiliki sanksi tegas","Tidak ada sanksi","Hanya berlaku bagi sebagian orang","Dibuat oleh siapa saja"]],
+["Keputusan hakim terdahulu yang dijadikan pedoman disebut...",["Yurisprudensi","Traktat","Doktrin","Kebiasaan"]],
+["Perjanjian yang dibuat antara dua negara atau lebih disebut...",["Traktat","Yurisprudensi","Doktrin","Undang-undang"]],
+["Tugas jaksa adalah...",["Melakukan penuntutan terhadap pelaku pidana","Mengadili dan memutus perkara","Memberi pendampingan hukum","Memberantas korupsi"]]]},
+{t:"Dinamika Kelahiran Pancasila",x:["BPUPKI dibentuk oleh pemerintah Jepang pada 1 Maret 1945 karena Jepang mulai terdesak dalam Perang Dunia II dan ingin menarik simpati rakyat Indonesia dengan menjanjikan kemerdekaan.","Sidang pertama BPUPKI dilaksanakan pada 29 Mei–1 Juni 1945 untuk membahas dasar negara Indonesia merdeka.","Tiga tokoh menyampaikan gagasan: Mohammad Yamin (29 Mei 1945), Soepomo (31 Mei 1945), dan Soekarno (1 Juni 1945). Dalam pidatonya Soekarno mengusulkan lima dasar negara yang kemudian dikenal sebagai Pancasila.","Soekarno menyebutkan lima asas: kebangsaan Indonesia, internasionalisme atau perikemanusiaan, mufakat atau demokrasi, kesejahteraan sosial, dan ketuhanan yang berkebudayaan."],q:[
+["BPUPKI dibentuk oleh pemerintah...",["Jepang","Belanda","Inggris","Portugis"]],
+["Sidang pertama BPUPKI dilaksanakan pada...",["29 Mei–1 Juni 1945","22 Juni 1945","17 Agustus 1945","18 Agustus 1945"]],
+["Tokoh yang berpidato pada 1 Juni 1945 dan mengusulkan Pancasila adalah...",["Soekarno","Mohammad Yamin","Soepomo","Mohammad Hatta"]],
+["Soepomo menyampaikan gagasannya pada tanggal...",["31 Mei 1945","29 Mei 1945","1 Juni 1945","22 Juni 1945"]],
+["Salah satu asas yang diusulkan Soekarno adalah...",["Kesejahteraan sosial","Pemerintahan militer","Negara federal","Kerajaan konstitusional"]]]},
+{t:"Piagam Jakarta dan UUD 1945",x:["Piagam Jakarta dirumuskan oleh Panitia Sembilan, yang dibentuk dalam BPUPKI, pada 22 Juni 1945. Anggotanya antara lain Soekarno, Mohammad Hatta, Achmad Soebardjo, Abdul Kahar Muzakkir, A.A. Maramis, Abikoesno Tjokrosoejoso, Abdul Wahid Hasyim, Agus Salim, dan Mohammad Yamin.","Sila pertama dalam Piagam Jakarta berbunyi: “Ketuhanan, dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya.”","Pada 18 Agustus 1945, PPKI mengesahkan UUD 1945. Dalam Pembukaan UUD 1945, sila pertama diubah menjadi “Ketuhanan Yang Maha Esa” demi menjaga persatuan bangsa Indonesia yang beragam."],q:[
+["Piagam Jakarta dirumuskan pada tanggal...",["22 Juni 1945","1 Juni 1945","17 Agustus 1945","1 Maret 1945"]],
+["Piagam Jakarta dirumuskan oleh...",["Panitia Sembilan","Panitia Lima","PPKI","KNIP"]],
+["Jumlah anggota Panitia Sembilan adalah...",["9 orang","5 orang","7 orang","11 orang"]],
+["Sila pertama dalam Pembukaan UUD 1945 berbunyi...",["Ketuhanan Yang Maha Esa","Kemanusiaan yang adil dan beradab","Persatuan Indonesia","Keadilan sosial"]],
+["Sila pertama diubah pada 18 Agustus 1945 demi...",["Menjaga persatuan bangsa","Memecah belah","Menghapus agama","Kepentingan penjajah"]]]},
+{t:"Makna Pancasila dalam Kehidupan",x:["Pancasila adalah dasar negara Indonesia yang menjadi pedoman hidup dan pemersatu bangsa. Rumusan Pancasila yang sah adalah: 1) Ketuhanan Yang Maha Esa, 2) Kemanusiaan yang adil dan beradab, 3) Persatuan Indonesia, 4) Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan, 5) Keadilan sosial bagi seluruh rakyat Indonesia.","Sila ke-1: bersyukur dan menjaga toleransi beragama. Sila ke-2: menghargai hak asasi manusia dan menolak segala bentuk ketidakadilan. Sila ke-3: menjaga keutuhan bangsa di tengah keberagaman dan menghindari perpecahan.","Sila ke-4: mengedepankan musyawarah dan demokrasi yang bijak dalam menyelesaikan masalah. Sila ke-5: memperjuangkan kesejahteraan bersama dan pemerataan ekonomi bagi seluruh rakyat.","Contoh perilaku di sekolah: menghormati guru dan teman, tidak membeda-bedakan teman, bermusyawarah saat mengambil keputusan, serta menjaga kebersihan dan ketertiban sekolah."],q:[
+["Pancasila bagi bangsa Indonesia adalah...",["Dasar negara, pedoman hidup, dan pemersatu bangsa","Aturan sekolah saja","Lagu kebangsaan","Hukum adat"]],
+["Sila ke-4 menekankan nilai...",["Musyawarah dan demokrasi yang bijak","Toleransi beragama","Persatuan wilayah","Pemerataan ekonomi"]],
+["Menjaga toleransi beragama sesuai dengan sila ke...",["1","2","4","5"]],
+["Memperjuangkan kesejahteraan bersama sesuai dengan sila...",["Keadilan sosial bagi seluruh rakyat Indonesia","Persatuan Indonesia","Ketuhanan Yang Maha Esa","Kemanusiaan yang adil dan beradab"]],
+["Contoh perilaku di sekolah yang mencerminkan nilai Pancasila adalah...",["Tidak membeda-bedakan teman","Memilih-milih teman","Memaksakan pendapat","Membuang sampah sembarangan"]]]}
+];
+const Q=[];D.forEach((d,i)=>d.q.forEach(q=>Q.push({d:i,q:q[0],a:q[1][0],o:q[1].slice().sort(()=>Math.random()-.5)})));
+let i=0,s=0,done=false;const $=id=>document.getElementById(id);
+function show(){
+if(i>=Q.length){$('pb').style.width='100%';$('tp').textContent='Selesai';
+$('app').innerHTML='<div class="c end"><b>'+s+'/'+Q.length+'</b><p>'+(s>=Q.length*.8?'Mantap! Kamu menguasai materinya.':s>=Q.length*.5?'Lumayan, ulangi lagi untuk hasil lebih baik.':'Ayo baca catatannya lagi, lalu coba lagi.')+'</p><button class="n" onclick="i=0;s=0;show()">Main lagi</button></div>';return}
+const q=Q[i],d=D[q.d];done=false;
+$('tp').textContent='Soal '+(i+1)+' / '+Q.length;$('sc').textContent='Skor: '+s;$('pb').style.width=(i/Q.length*100)+'%';
+$('app').innerHTML='<div class="g"><div class="c rd"><h2>Bacaan: '+d.t+'</h2>'+d.x.map(p=>'<p>'+p+'</p>').join('')+'</div><div class="c"><div class="q">'+q.q+'</div><div id="os">'+q.o.map((o,k)=>'<button class="o" data-k="'+k+'">'+String.fromCharCode(65+k)+'. '+o+'</button>').join('')+'</div><div class="fb" id="fb"></div><button class="n" id="nx" disabled>'+(i==Q.length-1?'Lihat hasil':'Lanjut →')+'</button></div></div>';
+document.querySelectorAll('.o').forEach(b=>b.onclick=()=>{
+if(done)return;done=true;const k=+b.dataset.k,ok=q.o[k]===q.a;
+if(ok)s++;
+document.querySelectorAll('.o').forEach((x,j)=>{x.disabled=true;if(q.o[j]===q.a)x.classList.add('ok')});
+if(!ok)b.classList.add('no');
+$('fb').textContent=ok?'Benar! 🎉':'Kurang tepat. Jawaban: '+q.a;
+$('sc').textContent='Skor: '+s;$('nx').disabled=false});
+$('nx').onclick=()=>{i++;show()};
+}
+show();
+</script></body></html>
